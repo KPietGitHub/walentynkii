@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Dla Weroniki Pietrzykowskiej</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.float {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+h1 {
+    color: white;
+    animation: pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+    margin-top: 20px;
+}
+
+#no {
+    background: #f44336;
+    color: white;
+    position: absolute;
+    left: 60%;
+    top: 75%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Werka, czy zaszcycisz mnie i będziesz moją walentynką? 💖</h1>
+    <button id="yes">TAK</button>
+</div>
+
+<button id="no">NIE!!!!!!!!</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+const texts = [
+    "NIE??",
+    "NIE??????",
+    "Chyba coś źle kliknęłaś...",
+    "No weź...",
+    "WERKA",
+    "No nie żartuj sobie",
+    "Kliknij NORMALNIE",
+    "Serio....?",
+    "Naprawdę?",
+    "Ile jeszcze?",
+    "To jest przeznaczenie",
+    "Słyszysz? Przecież mówię że to przeznaczenie",
+    "I tak nie masz innego wyboru",
+    "Jesteś na mnie skazana",
+    "WERKAAAAAAAAAAAAAAAAAA",
+    "ODPUŚĆ JUŻ SOBIE",
+    "To ostatnia wiadomość już nic dalej nie ma",
+    "PO CO KLIKASZ JAK NIC DALEJ NIE MA?",
+    "Sprawia Ci to przyjemność?",
+    "Śmianie się ze mnie??",
+    "Mam nadzieję, że tak",
+    "Dobra już serio koniec",
+    "JUŻ KONIEC",
+    "Nie rozumiesz po Polsku?",
+    "ti je fati im (po albańsku)",
+    "ты моя судьба",
+    "tu sei il mio destino",
+    "あなたは私の運命です",
+    "Ich frage mich, ob Sie die Bedeutung dieses Textes überprüfen.",
+    "Si estás revisando traducciones, eres dulce, es español, querías aprenderlo.",
+    "Ba mhaith liom go mbeadh a fhios agat gurb tusa an rud is tábhachtaí domsa.",
+    "Już koniec żartów..",
+    "POZOSTAŁA CI JEDNA OPCJA",
+    "KOCHAM CIĘ NAD WSZYSTKOO"
+];
+
+let escapeCount = 0;
+
+function escapeButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    escapeCount++;
+    noBtn.textContent = texts[Math.min(escapeCount, texts.length - 1)];
+}
+
+noBtn.addEventListener("mouseenter", escapeButton);
+
+const symbols = ["💖", "W", "KC"];
+
+function createFloating() {
+    const el = document.createElement("div");
+    el.className = "float";
+
+    const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+    el.innerHTML = symbol;
+
+    el.style.fontSize = (20 + Math.random() * 30) + "px";
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+
+    if (symbol !== "💖") {
+        el.style.color = "white";
+        el.style.fontWeight = "bold";
+    }
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+}
+
+setInterval(createFloating, 120);
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        color:white;
+        font-family:Arial;
+        text-align:center;
+    ">
+        <h1>Sprawiasz, że jestem najszczęśliwszym człowiekiem na świecie</h1>
+        <p>Nie mogę się doczekać naszego spotkania. Każda chwila z Tobą jest najbardziej wyjątkowa. Nawet gdy nie robimy 'nic takiego'. Chcę spędzać z Tobą każdy moment. Jesteś najlepszą dziewczyną, moją najlepszą przyjaciółką i nie wyobrażasz sobie jak wielką wartość masz. Jesteś najpiękniejszą kobietą pod każdym względem. Nie wierzę, że Cię mam i nikt na Ciebie nie zasługuje.</p>
+        <h2>Kocham Cię nad wszystko moje serduszko, jestem Twój na zawsze<br> - Twój Kacperek</h2>
+    </div>`;
+});
+</script>
+
+</body>
+</html>
